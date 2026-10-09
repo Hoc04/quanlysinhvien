@@ -6,6 +6,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.Lop;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.LopRepository;
 
 @Service
@@ -43,7 +44,7 @@ public class LopService {
 
     public void delete(UUID id) {
         if (!lopRepository.existsById(id)) {
-            throw new RuntimeException("Không tìm thấy lớp id: " + id);
+            throw new ResourceNotFoundException("Không tìm thấy lớp id: " + id);
         }
         lopRepository.deleteById(id);
     }

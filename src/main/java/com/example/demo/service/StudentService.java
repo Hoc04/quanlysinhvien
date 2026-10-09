@@ -6,6 +6,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.Student;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.StudentRepository;
 
 @Service
@@ -50,7 +51,7 @@ public class StudentService {
     // Cho Yêu cầu 2: Xóa
     public void delete(UUID id) {
         if (!studentRepository.existsById(id)) {
-            throw new RuntimeException("Không tìm thấy sinh viên id: " + id);
+            throw new ResourceNotFoundException("Không tìm thấy lớp id: " + id);
         }
         studentRepository.deleteById(id);
     }

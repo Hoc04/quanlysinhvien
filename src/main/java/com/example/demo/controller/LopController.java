@@ -4,16 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.*;
 import com.example.demo.entity.Lop;
 import com.example.demo.service.LopService;
 
@@ -34,6 +25,12 @@ public class LopController {
         return lopService.getById(id);
     }
 
+    // ✅ THÊM METHOD NÀY
+    @GetMapping("/search")
+    public List<Lop> search(@RequestParam String name) {
+        return lopService.search(name);
+    }
+
     @PostMapping
     public Lop create(@RequestBody Lop lop) {
         return lopService.save(lop);
@@ -46,7 +43,8 @@ public class LopController {
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable UUID id) {
+    public String delete(@PathVariable UUID id) {
         lopService.delete(id);
+        return "Đã xóa lớp có id: " + id;
     }
 }

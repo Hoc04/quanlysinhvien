@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Học kỳ</title>
+    <link rel="stylesheet" href="students.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Quản lý Học kỳ</h1>
+
+        <div class="nav-tabs">
+            <a href="students.html">👥 Sinh viên</a>
+            <a href="lop.html">🏫 Lớp</a>
+            <a href="hocky.html" class="active">📅 Học kỳ</a>
+            <a href="monhoc.html">📚 Môn học</a>
+            <a href="giangvien.html">👨‍🏫 Giảng viên</a>
+        </div>
+
+        <div class="card">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm theo mã HK / tên HK...">
+                <button class="btn btn-primary" onclick="searchHocKy()">Tìm kiếm</button>
+                <button class="btn btn-secondary" onclick="clearSearch()">Xóa tìm kiếm</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Thêm học kỳ</h2>
+            <div class="add-form" style="grid-template-columns: 1fr 2fr 1fr 1fr 1fr 1fr;">
+                <input type="text" id="maHocKy" placeholder="Mã HK (HK2_2025)">
+                <input type="text" id="tenHocKy" placeholder="Tên học kỳ">
+                <input type="text" id="namHoc" placeholder="Năm học (2024-2025)">
+                <input type="date" id="ngayBatDau">
+                <input type="date" id="ngayKetThuc">
+                <select id="trangThai" style="padding:10px;border:1px solid #ddd;border-radius:6px;">
+                    <option value="CHUA_MO">Chưa mở</option>
+                    <option value="DANG_MO">Đang mở</option>
+                    <option value="DA_DONG">Đã đóng</option>
+                </select>
+            </div>
+            <div class="add-form-actions">
+                <button class="btn btn-primary" onclick="addHocKy()">Thêm học kỳ</button>
+                <button class="btn btn-secondary" onclick="resetAddForm()">Hủy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã HK</th>
+                        <th>Tên học kỳ</th>
+                        <th>Năm học</th>
+                        <th>Ngày BĐ</th>
+                        <th>Ngày KT</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="hocKyTable"></tbody>
+            </table>
+            <div id="emptyMsg" class="empty" style="display: none;">Không có học kỳ nào.</div>
+        </div>
+    </div>
+
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h2>Sửa học kỳ</h2>
+            <input type="hidden" id="editId">
+            <div class="form-group"><label>Mã HK</label><input type="text" id="editMaHocKy"></div>
+            <div class="form-group"><label>Tên HK</label><input type="text" id="editTenHocKy"></div>
+            <div class="form-group"><label>Năm học</label><input type="text" id="editNamHoc"></div>
+            <div class="form-group"><label>Ngày bắt đầu</label><input type="date" id="editNgayBatDau"></div>
+            <div class="form-group"><label>Ngày kết thúc</label><input type="date" id="editNgayKetThuc"></div>
+            <div class="form-group">
+                <label>Trạng thái</label>
+                <select id="editTrangThai" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;">
+                    <option value="CHUA_MO">Chưa mở</option>
+                    <option value="DANG_MO">Đang mở</option>
+                    <option value="DA_DONG">Đã đóng</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="updateHocKy()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="hocky.js"></script>
+</body>
+</html>

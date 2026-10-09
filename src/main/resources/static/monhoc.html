@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Môn học</title>
+    <link rel="stylesheet" href="students.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Quản lý Môn học</h1>
+
+        <div class="nav-tabs">
+            <a href="students.html">👥 Sinh viên</a>
+            <a href="lop.html">🏫 Lớp</a>
+            <a href="hocky.html">📅 Học kỳ</a>
+            <a href="monhoc.html" class="active">📚 Môn học</a>
+            <a href="giangvien.html">👨‍🏫 Giảng viên</a>
+        </div>
+
+        <div class="card">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm theo mã môn / tên môn...">
+                <button class="btn btn-primary" onclick="searchMonHoc()">Tìm kiếm</button>
+                <button class="btn btn-secondary" onclick="clearSearch()">Xóa tìm kiếm</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Thêm môn học</h2>
+            <div class="add-form" style="grid-template-columns: 1fr 2fr 1fr 2fr;">
+                <input type="text" id="maMon" placeholder="Mã môn (CNTT06)">
+                <input type="text" id="tenMon" placeholder="Tên môn">
+                <input type="number" id="soTinChi" placeholder="Số tín chỉ" value="3">
+                <input type="text" id="moTa" placeholder="Mô tả">
+            </div>
+            <div class="add-form-actions">
+                <button class="btn btn-primary" onclick="addMonHoc()">Thêm môn học</button>
+                <button class="btn btn-secondary" onclick="resetAddForm()">Hủy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã môn</th>
+                        <th>Tên môn</th>
+                        <th>Số tín chỉ</th>
+                        <th>Mô tả</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="monHocTable"></tbody>
+            </table>
+            <div id="emptyMsg" class="empty" style="display: none;">Không có môn học nào.</div>
+        </div>
+    </div>
+
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h2>Sửa môn học</h2>
+            <input type="hidden" id="editId">
+            <div class="form-group"><label>Mã môn</label><input type="text" id="editMaMon"></div>
+            <div class="form-group"><label>Tên môn</label><input type="text" id="editTenMon"></div>
+            <div class="form-group"><label>Số tín chỉ</label><input type="number" id="editSoTinChi"></div>
+            <div class="form-group"><label>Mô tả</label><input type="text" id="editMoTa"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="updateMonHoc()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="monhoc.js"></script>
+</body>
+</html>
