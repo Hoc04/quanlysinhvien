@@ -17,6 +17,7 @@ async function loadStudents(keyword = '') {
         const res = await fetch(url);
         if (!res.ok) throw new Error('Không thể tải danh sách');
         const students = await res.json();
+        console.log('Danh sách sinh viên:', students);
         renderTable(students);
     } catch (err) {
         alert('Lỗi: ' + err.message);
@@ -35,6 +36,13 @@ function clearSearch() {
 }
 
 // ==================== 3. HIỂN THỊ BẢNG ====================
+function formatDate(isoDate) {
+    if (!isoDate) return '';
+    const parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
 function renderTable(students) {
     const tbody = document.getElementById('studentTable');
     const emptyMsg = document.getElementById('emptyMsg');
@@ -50,6 +58,8 @@ function renderTable(students) {
         <tr>
             <td><strong>${s.studentCode}</strong></td>
             <td>${s.fullName}</td>
+            <td>${formatDate(s.dateOfBirth)}</td>
+            <td>${s.gender || ''}</td>
             <td>${s.email}</td>
             <td>${s.phone || ''}</td>
             <td>${s.className || ''}</td>
@@ -65,14 +75,16 @@ function renderTable(students) {
 async function addStudent() {
     const student = {
         fullName: document.getElementById('fullName').value.trim(),
+        dateOfBirth: document.getElementById('dateOfBirth').value,
+        gender: document.getElementById('gender').value.trim(),
         phone: document.getElementById('phone').value.trim(),
         email: document.getElementById('email').value.trim(),
         className: document.getElementById('className').value.trim()
     };
 
-    // Validate đầy đủ Tên, SĐT, Email, Lớp
-    if (!student.fullName || !student.phone || !student.email || !student.className) {
-        alert('Vui lòng nhập đầy đủ Họ tên, SĐT, Email và Lớp!');
+    // Validate đầy đủ Tên, Ngày sinh, Giới tính, SĐT, Email, Lớp
+    if (!student.fullName || !student.dateOfBirth || !student.gender || !student.phone || !student.email || !student.className) {
+        alert('Vui lòng nhập đầy đủ Họ tên, Ngày sinh, Giới tính, SĐT, Email và Lớp!');
         return;
     }
 
@@ -99,6 +111,8 @@ async function addStudent() {
 
 function resetAddForm() {
     document.getElementById('fullName').value = '';
+    document.getElementById('dateOfBirth').value = '';
+    document.getElementById('gender').value = '';
     document.getElementById('phone').value = '';
     document.getElementById('email').value = '';
     document.getElementById('className').value = '';
@@ -114,6 +128,8 @@ async function openEditModal(id) {
         document.getElementById('editId').value = s.id;
         document.getElementById('editStudentCode').value = s.studentCode;
         document.getElementById('editFullName').value = s.fullName;
+        document.getElementById('editDateOfBirth').value = s.dateOfBirth || '';
+        document.getElementById('editGender').value = s.gender || '';
         document.getElementById('editEmail').value = s.email;
         document.getElementById('editPhone').value = s.phone || '';
         document.getElementById('editClassName').value = s.className || '';
@@ -133,13 +149,15 @@ async function updateStudent() {
     const student = {
         studentCode: document.getElementById('editStudentCode').value.trim(),
         fullName: document.getElementById('editFullName').value.trim(),
+        dateOfBirth: document.getElementById('editDateOfBirth').value,
+        gender: document.getElementById('editGender').value.trim(),
         email: document.getElementById('editEmail').value.trim(),
         phone: document.getElementById('editPhone').value.trim(),
         className: document.getElementById('editClassName').value.trim()
     };
 
-    if (!student.fullName || !student.phone || !student.email || !student.className) {
-        alert('Vui lòng nhập đầy đủ Họ tên, SĐT, Email và Lớp!');
+    if (!student.fullName || !student.dateOfBirth || !student.gender || !student.phone || !student.email || !student.className) {
+        alert('Vui lòng nhập đầy đủ Họ tên, Ngày sinh, Giới tính, SĐT, Email và Lớp!');
         return;
     }
 

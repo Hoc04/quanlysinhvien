@@ -1,5 +1,6 @@
 package com.example.demo.entity;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -27,6 +28,12 @@ public class Student {
     @Column(name = "full_name", nullable = false)
     private String fullName;
 
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
+
+    @Column(name = "gender")
+    private String gender;
+
     @Column(name = "email", nullable = false)
     private String email;
 
@@ -38,9 +45,11 @@ public class Student {
 
     public Student() {}
 
-    public Student(String studentCode, String fullName, String email, String phone, String className) {
+    public Student(String studentCode, String fullName, LocalDate dateOfBirth, String gender, String email, String phone, String className) {
         this.studentCode = studentCode;
         this.fullName = fullName;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
         this.email = email;
         this.phone = phone;
         this.className = className;
@@ -54,6 +63,12 @@ public class Student {
 
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
+
+    public LocalDate getDateOfBirth() { return dateOfBirth; }
+    public void setDateOfBirth(LocalDate dateOfBirth) { this.dateOfBirth = dateOfBirth; }
+
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }

@@ -70,12 +70,15 @@ public class StudentService {
     private void validateRequiredFields(Student student) {
         if (student == null
                 || isBlank(student.getFullName())
+                || student.getDateOfBirth() == null
+                || isBlank(student.getGender())
                 || isBlank(student.getPhone())
                 || isBlank(student.getEmail())
                 || isBlank(student.getClassName())) {
-            throw new RuntimeException("Vui lòng nhập đầy đủ Họ tên, SĐT, Email và Lớp!");
+            throw new RuntimeException("Vui lòng nhập đầy đủ Họ tên, Ngày sinh, Giới tính, SĐT, Email và Lớp!");
         }
         student.setFullName(student.getFullName().trim());
+        student.setGender(student.getGender().trim());
         student.setPhone(student.getPhone().trim());
         student.setEmail(student.getEmail().trim());
         student.setClassName(student.getClassName().trim());
@@ -116,7 +119,7 @@ public class StudentService {
     // Cho Yêu cầu 2: Xóa
     public void delete(UUID id) {
         if (!studentRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Không tìm thấy lớp id: " + id);
+            throw new ResourceNotFoundException("Không tìm thấy sinh viên id: " + id);
         }
         studentRepository.deleteById(id);
     }
