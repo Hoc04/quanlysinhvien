@@ -2,6 +2,7 @@ package com.example.demo.entity;
 
 import java.util.UUID;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,9 +17,11 @@ public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private UUID id;
 
     @Column(name = "student_code", unique = true, nullable = false)
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private String studentCode;
 
     @Column(name = "full_name", nullable = false)

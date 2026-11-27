@@ -64,16 +64,15 @@ function renderTable(students) {
 // ==================== 4. THÊM SINH VIÊN ====================
 async function addStudent() {
     const student = {
-        studentCode: document.getElementById('studentCode').value.trim(),
         fullName: document.getElementById('fullName').value.trim(),
-        email: document.getElementById('email').value.trim(),
         phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
         className: document.getElementById('className').value.trim()
     };
 
-    // Validate
-    if (!student.studentCode || !student.fullName || !student.email) {
-        alert('Vui lòng nhập Mã SV, Họ tên và Email!');
+    // Validate đầy đủ Tên, SĐT, Email, Lớp
+    if (!student.fullName || !student.phone || !student.email || !student.className) {
+        alert('Vui lòng nhập đầy đủ Họ tên, SĐT, Email và Lớp!');
         return;
     }
 
@@ -84,9 +83,13 @@ async function addStudent() {
             body: JSON.stringify(student)
         });
 
-        if (!res.ok) throw new Error('Thêm thất bại');
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || 'Thêm thất bại');
+        }
 
-        alert('Thêm sinh viên thành công!');
+        const created = await res.json();
+        alert(`Thêm sinh viên thành công! Mã SV tự động: ${created.studentCode}`);
         resetAddForm();
         loadStudents();
     } catch (err) {
@@ -95,10 +98,9 @@ async function addStudent() {
 }
 
 function resetAddForm() {
-    document.getElementById('studentCode').value = '';
     document.getElementById('fullName').value = '';
-    document.getElementById('email').value = '';
     document.getElementById('phone').value = '';
+    document.getElementById('email').value = '';
     document.getElementById('className').value = '';
 }
 
@@ -136,8 +138,8 @@ async function updateStudent() {
         className: document.getElementById('editClassName').value.trim()
     };
 
-    if (!student.studentCode || !student.fullName || !student.email) {
-        alert('Vui lòng nhập đầy đủ thông tin!');
+    if (!student.fullName || !student.phone || !student.email || !student.className) {
+        alert('Vui lòng nhập đầy đủ Họ tên, SĐT, Email và Lớp!');
         return;
     }
 
@@ -148,7 +150,10 @@ async function updateStudent() {
             body: JSON.stringify(student)
         });
 
-        if (!res.ok) throw new Error('Cập nhật thất bại');
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || 'Cập nhật thất bại');
+        }
 
         alert('Cập nhật thành công!');
         closeEditModal();
